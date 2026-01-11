@@ -1,0 +1,15 @@
+{
+  "grammars": [
+    {
+      "name": "el",
+      "scope": "source.el",
+      "injection-regex": "^el$",
+      "file-types": [],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT"
+  }
+}
