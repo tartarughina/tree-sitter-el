@@ -3,8 +3,59 @@
   "name": "el",
   "rules": {
     "expression": {
-      "type": "SYMBOL",
-      "name": "_expression"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "immediate_start"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_expression"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "el_end"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "deferred_start"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_expression"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "el_end"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression"
+        }
+      ]
+    },
+    "immediate_start": {
+      "type": "STRING",
+      "value": "${"
+    },
+    "deferred_start": {
+      "type": "STRING",
+      "value": "#{"
+    },
+    "el_end": {
+      "type": "STRING",
+      "value": "}"
     },
     "_expression": {
       "type": "CHOICE",

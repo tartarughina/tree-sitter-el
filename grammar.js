@@ -18,7 +18,16 @@ module.exports = grammar({
   ],
 
   rules: {
-    expression: $ => $._expression,
+    // Entry point - can be with or without delimiters
+    expression: $ => choice(
+      seq($.immediate_start, $._expression, $.el_end),
+      seq($.deferred_start, $._expression, $.el_end),
+      $._expression,
+    ),
+
+    immediate_start: $ => '${',
+    deferred_start: $ => '#{',
+    el_end: $ => '}',
 
     _expression: $ => choice(
       $.ternary_expression,

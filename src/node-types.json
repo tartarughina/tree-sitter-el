@@ -104,7 +104,7 @@
     "root": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -112,7 +112,19 @@
           "named": true
         },
         {
+          "type": "deferred_start",
+          "named": true
+        },
+        {
+          "type": "el_end",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "immediate_start",
           "named": true
         },
         {
@@ -721,8 +733,16 @@
     "named": false
   },
   {
+    "type": "deferred_start",
+    "named": true
+  },
+  {
     "type": "div",
     "named": false
+  },
+  {
+    "type": "el_end",
+    "named": true
   },
   {
     "type": "empty",
@@ -746,6 +766,10 @@
   },
   {
     "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "immediate_start",
     "named": true
   },
   {
