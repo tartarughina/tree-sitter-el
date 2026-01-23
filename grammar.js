@@ -3,6 +3,10 @@ module.exports = grammar({
 
   extras: $ => [/\s+/],
 
+  conflicts: $ => [
+    [$.function_call, $._expression],
+  ],
+
   precedences: $ => [
     [
       'member',
@@ -36,6 +40,7 @@ module.exports = grammar({
       $.member_expression,
       $.index_expression,
       $.method_call,
+      $.function_call,
       $.identifier,
       $.literal,
       $.parenthesized_expression,
@@ -87,6 +92,16 @@ module.exports = grammar({
       optional($.argument_list),
       ')',
     )),
+
+    // JSTL function call like fn:length(list)
+    function_call: $ => seq(
+      field('namespace', $.identifier),
+      ':',
+      field('function', $.identifier),
+      '(',
+      optional($.argument_list),
+      ')',
+    ),
 
     argument_list: $ => seq(
       $._expression,

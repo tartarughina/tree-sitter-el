@@ -512,3 +512,18 @@ String concatenation
     (literal
       (string))
     (identifier)))
+
+================================================================================
+JSTL function call
+================================================================================
+
+fn:length(list)
+
+--------------------------------------------------------------------------------
+
+(expression
+  (function_call
+    namespace: (identifier)
+    function: (identifier)
+    (argument_list
+      (identifier))))
